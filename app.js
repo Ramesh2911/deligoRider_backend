@@ -4,7 +4,10 @@ import { config } from 'dotenv';
 import express from 'express';
 import authRoute from './routes/authRoutes.js';
 import neworderRoutes from './routes/neworderRoutes.js';
-import otpRoutes from './routes/otpRoutes.js';
+import mappingRoutes from './routes/mappingRoutes.js';
+import dashboardRoutes from './routes/dashboardRoutes.js';
+
+
 config({
     path: './config.env'
 });
@@ -20,7 +23,10 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use('/api', otpRoutes);
+
 app.use('/api', neworderRoutes);
 app.use('/api', authRoute);
+app.use('/api', mappingRoutes);
+app.use('/api', dashboardRoutes);
+
 export default app;
