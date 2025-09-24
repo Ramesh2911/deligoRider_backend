@@ -6,7 +6,7 @@ import authRoute from './routes/authRoutes.js';
 import neworderRoutes from './routes/neworderRoutes.js';
 import mappingRoutes from './routes/mappingRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
-
+import otpRoutes from './routes/otpRoutes.js';
 
 config({
     path: './config.env'
@@ -28,5 +28,6 @@ app.use('/api', neworderRoutes);
 app.use('/api', authRoute);
 app.use('/api', mappingRoutes);
 app.use('/api', dashboardRoutes);
+app.use('/api', otpRoutes);
 
 export default app;

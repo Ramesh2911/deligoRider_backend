@@ -11,7 +11,8 @@ import {
    sendResetOtp,
    resendResetOtp,
    verifyResetOtp,
-   resetPassword
+   resetPassword,
+   changePassword
 } from '../controllers/authController.js';
 
 const authRoutes = express.Router();
@@ -23,6 +24,7 @@ authRoutes.post('/verify-reset-otp', verifyResetOtp);
 authRoutes.put('/reset-password', resetPassword);
 authRoutes.post("/createuser", upload.single("profile_image"), createuser);
 authRoutes.get('/country-list', getCountries);
+authRoutes.put("/change-password", verifyToken, changePassword);
 
 
 export default authRoutes;
